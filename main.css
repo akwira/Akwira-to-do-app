@@ -1,0 +1,156 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f4f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.container {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 0.5px solid rgba(0,0,0,0.1);
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+#date-display {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Input area */
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding: 1rem 1.5rem;
+  border-bottom: 0.5px solid rgba(0,0,0,0.1);
+}
+
+#task-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 0.5px solid rgba(0,0,0,0.2);
+  border-radius: 8px;
+  background: #f9f8f5;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#task-input::placeholder {
+  color: #aaa;
+}
+
+#task-input:focus {
+  border-color: rgba(0,0,0,0.35);
+  box-shadow: 0 0 0 3px rgba(99,83,183,0.12);
+}
+
+.btn-add {
+  height: 36px;
+  padding: 0 16px;
+  border: 0.5px solid rgba(0,0,0,0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  background: #f0efe9;
+}
+
+.btn-add:active {
+  transform: scale(0.98);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 0.5px solid rgba(0,0,0,0.1);
+}
+
+.filter-btn {
+  height: 28px;
+  padding: 0 12px;
+  border: 0.5px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #888;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover {
+  background: #f0efe9;
+  color: #1a1a1a;
+}
+
+.filter-btn.active {
+  border-color: rgba(0,0,0,0.2);
+  background: #f0efe9;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  min-height: 120px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  transition: background 0.1s;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background: #f9f8f5;
+}
+
+.task-item.done .task-text {
+  color: #aaa;
+  text-decoration: line-through;
+}
